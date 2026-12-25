@@ -355,7 +355,7 @@
 
     .subject-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
       gap: 16px;
     }
 
@@ -399,6 +399,12 @@
     .subject-desc {
       font-size: var(--text-sm);
       color: var(--muted);
+    }
+
+    .subject-staff {
+      font-size: var(--text-sm);
+      color: var(--ink);
+      font-weight: 500;
     }
 
     .subject-card-foot {
@@ -454,6 +460,13 @@
       color: var(--muted);
       font-size: var(--text-body);
       max-width: 60ch;
+    }
+
+    .subject-hero-staff {
+      margin-top: 8px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink);
     }
 
     .subject-stats {
@@ -991,12 +1004,12 @@
 
   <main class="container">
 
-    <!-- PAGE 1: ALL SUBJECTS DIRECTORY -->
+    <!-- PAGE 1: ALL 8 S4 SUBJECTS DIRECTORY -->
     <section class="page-view active" id="homePage">
       <div class="home-header">
         <div>
           <h1>Choose your S4 CSE subject</h1>
-          <p>Tap any subject to open its own page with syllabus checklists, notes, Manglish explanations, and quick quizzes. Runs offline on any phone or PC.</p>
+          <p>Bishop Jerome Institute · S4 CSE (2024 Scheme). Tap any subject to open its own page with syllabus checklists, notes, Manglish explanations, and quick quizzes.</p>
         </div>
         <div class="progress-summary" aria-live="polite">
           <div class="progress-row">
@@ -1010,7 +1023,7 @@
       </div>
 
       <div class="search-bar">
-        <input type="search" id="subjectSearch" class="search-input" placeholder="Search subject name or code (example: DBMS, OS, PECST411)" aria-label="Search subjects">
+        <input type="search" id="subjectSearch" class="search-input" placeholder="Search subject name or code (example: DBMS, OS, SE)" aria-label="Search subjects">
       </div>
 
       <div id="directorySections"></div>
@@ -1025,6 +1038,7 @@
           <div class="subject-hero-code" id="subPageCode"></div>
           <h1 id="subPageTitle"></h1>
           <p id="subPageDesc"></p>
+          <div class="subject-hero-staff" id="subPageStaff"></div>
         </div>
         <div class="subject-stats">
           <div class="stat-item"><strong id="subPageCredits"></strong>Credits</div>
@@ -1077,7 +1091,7 @@
   <footer>
     <div class="footer-inner">
       <span>S4 CSE Padutham · Zero-dependency platform-independent model made by AIRONE</span>
-      <span>Works offline on Android, iOS, Windows, macOS & Linux</span>
+      <span>8 subjects from your S4 timetable (SS & Library excluded)</span>
     </div>
   </footer>
 
@@ -1110,12 +1124,14 @@
 
   <script>
     var subjectsData = [
-      // CORE SUBJECTS
+      // THEORY SUBJECTS (6)
       {
         code: "GAMAT401",
-        group: "core",
-        name: "Mathematics for Computer and Information Science 4 (Graph Theory)",
-        desc: "Graphs, Euler & Hamiltonian paths, trees, connectivity, planar graphs, and coloring.",
+        short: "MATHS",
+        group: "theory",
+        name: "Mathematics For Computer And Information Science - 4",
+        desc: "Graph Theory: graphs, Euler & Hamiltonian paths, trees, connectivity, planar graphs, and coloring.",
+        staff: "Anu G / Ancy Albert",
         credits: 3,
         marks: "40 / 60",
         format: "Written",
@@ -1159,9 +1175,11 @@
       },
       {
         code: "PCCST402",
-        group: "core",
+        short: "DBMS",
+        group: "theory",
         name: "Database Management Systems",
         desc: "ER modeling, relational algebra, SQL, normalization, transactions, and indexing.",
+        staff: "Raseena A",
         credits: 4,
         marks: "40 / 60",
         format: "Written",
@@ -1254,9 +1272,11 @@
       },
       {
         code: "PCCST403",
-        group: "core",
+        short: "OS",
+        group: "theory",
         name: "Operating Systems",
         desc: "Processes, CPU scheduling, deadlocks, memory management, and file systems.",
+        staff: "Anjana M P",
         credits: 4,
         marks: "40 / 60",
         format: "Written",
@@ -1301,9 +1321,11 @@
       },
       {
         code: "PBCST404",
-        group: "core",
-        name: "Computer Organization and Architecture",
+        short: "COA",
+        group: "theory",
+        name: "Computer Organisation And Architecture",
         desc: "Processor design, ISA, memory hierarchy, cache mapping, and pipelining (PBL).",
+        staff: "Sibimol J",
         credits: 4,
         marks: "60 / 40",
         format: "PBL + Written",
@@ -1345,13 +1367,67 @@
           }
         ]
       },
-
-      // COMMON & LABS
+      {
+        code: "PECST411",
+        short: "SE",
+        group: "theory",
+        name: "Software Engineering",
+        desc: "SDLC models, requirements & SRS, UML design, DevOps CI/CD, testing, and COCOMO estimation.",
+        staff: "Sanjumol A",
+        credits: 3,
+        marks: "40 / 60",
+        format: "Written",
+        modules: [
+          {
+            id: "se-m1",
+            title: "Module 1: Process Models & Requirements",
+            subtitle: "2 sample topics · Program Elective I",
+            topics: [
+              {
+                id: "se-m1-t1",
+                title: "Waterfall, Spiral, and Agile models",
+                important: true,
+                summary: [
+                  "Waterfall follows sequential phases and suits fixed, clear requirements.",
+                  "Spiral adds explicit risk analysis in every iteration.",
+                  "Agile delivers working increments through short sprints and continuous feedback."
+                ],
+                cram: "Fixed req = Waterfall. Risk focus = Spiral. Changing req = Agile.",
+                manglish: "Requirements ellam clear aayal Waterfall; risk kooduthal undel Spiral; requirements eppozhum marunnundel Agile sprints!"
+              },
+              {
+                id: "se-m1-t2",
+                title: "SRS document and coupling vs cohesion",
+                important: true,
+                summary: [
+                  "SRS captures functional and non-functional requirements clearly.",
+                  "Good modular design aims for high cohesion and low coupling."
+                ],
+                cram: "Always aim for HIGH cohesion and LOW coupling.",
+                manglish: "Nalla software design ennal module-inullile bandham kooduthal (high cohesion) + mattu module-mayulla dependency kurav (low coupling)."
+              }
+            ],
+            quiz: {
+              q: "Good modular software design aims for:",
+              options: [
+                "High coupling and low cohesion",
+                "Low coupling and high cohesion",
+                "High coupling and high cohesion",
+                "Low coupling and low cohesion"
+              ],
+              answer: 1,
+              explain: "Low coupling keeps modules independent; high cohesion keeps each module focused."
+            }
+          }
+        ]
+      },
       {
         code: "UCHUT347",
-        group: "lab",
-        name: "Engineering Ethics and Sustainable Development",
-        desc: "Professional ethics, workplace safety, whistleblowing, and sustainability.",
+        short: "ETHICS",
+        group: "theory",
+        name: "Engineering Ethics And Sustainable Development",
+        desc: "Professional ethics, workplace safety, whistleblowing, and sustainable engineering.",
+        staff: "Sethulekshmi R S",
         credits: 2,
         marks: "50 / 50",
         format: "Portfolio",
@@ -1382,11 +1458,15 @@
           }
         ]
       },
+
+      // PRACTICAL LABS (2)
       {
         code: "PCCSL407",
+        short: "OS LAB",
         group: "lab",
-        name: "Operating Systems Lab",
+        name: "Operating System Lab",
         desc: "Shell scripts, POSIX system calls, CPU scheduling, deadlock, and page replacement in C.",
+        staff: "Anjana M P (Ch) / Sandra V S (Asst)",
         credits: 2,
         marks: "50 / 50",
         format: "Practical",
@@ -1419,9 +1499,11 @@
       },
       {
         code: "PCCSL408",
+        short: "DBMS LAB",
         group: "lab",
         name: "DBMS Lab",
         desc: "SQL DDL/DML, joins, views, nested queries, PL/SQL cursors, and triggers.",
+        staff: "Raseena A (Ch) / Geethu Raju (Asst) / Sibimol J (Asst)",
         credits: 2,
         marks: "50 / 50",
         format: "Practical",
@@ -1451,46 +1533,8 @@
             }
           }
         ]
-      },
-
-      // PROGRAM ELECTIVE I
-      { code: "PECST411", group: "elective", name: "Software Engineering", desc: "SDLC models, SRS, UML design, testing, DevOps, and project estimation.", credits: 3, marks: "40 / 60", format: "Elective I", modules: null },
-      { code: "PECST412", group: "elective", name: "Pattern Recognition", desc: "Statistical classification, Bayes decision theory, clustering, and features.", credits: 3, marks: "40 / 60", format: "Elective I", modules: null },
-      { code: "PECST413", group: "elective", name: "Functional Programming", desc: "Pure functions, immutability, higher-order functions, and lambda calculus.", credits: 3, marks: "40 / 60", format: "Elective I", modules: null },
-      { code: "PECST414", group: "elective", name: "Coding Theory", desc: "Linear block codes, cyclic codes, error detection, and decoding algorithms.", credits: 3, marks: "40 / 60", format: "Elective I", modules: null },
-      { code: "PECST415", group: "elective", name: "VLSI Design", desc: "CMOS logic, layout design, timing analysis, and integrated circuit fabrication.", credits: 3, marks: "40 / 60", format: "Elective I", modules: null },
-      { code: "PECST416", group: "elective", name: "Signals and Systems", desc: "Continuous/discrete signals, LTI systems, Fourier, Laplace, and Z-transforms.", credits: 3, marks: "40 / 60", format: "Elective I", modules: null },
-      { code: "PECST417", group: "elective", name: "Soft Computing", desc: "Fuzzy logic, artificial neural networks, and genetic algorithms.", credits: 3, marks: "40 / 60", format: "Elective I", modules: null },
-      { code: "PECST418", group: "elective", name: "Computational Geometry", desc: "Convex hulls, line intersection, Voronoi diagrams, and triangulation.", credits: 3, marks: "40 / 60", format: "Elective I", modules: null },
-      { code: "PECST419", group: "elective", name: "Cyber Ethics, Privacy and Legal Issues", desc: "Cyber law, data privacy regulations, IP rights, and ethical frameworks.", credits: 3, marks: "40 / 60", format: "Elective I", modules: null },
-      { code: "PECST495", group: "elective", name: "Advanced Data Structures", desc: "Amortized analysis, splay trees, binomial heaps, and string matching.", credits: 3, marks: "40 / 60", format: "Elective I", modules: null }
-    ];
-
-    subjectsData.forEach(function (s) {
-      if (!s.modules) {
-        s.modules = [
-          {
-            id: s.code.toLowerCase() + "-m1",
-            title: "Module 1: Syllabus & Notes Coming Soon",
-            subtitle: "Dedicated page ready for content",
-            topics: [
-              {
-                id: s.code.toLowerCase() + "-t1",
-                title: s.name + " syllabus slot",
-                important: true,
-                summary: [
-                  "This dedicated page for " + s.code + " (" + s.name + ") is ready.",
-                  "Add Module 1 to Module 4 notes, diagrams, Manglish explanations, and quizzes whenever you share the syllabus."
-                ],
-                cram: "Ready to load " + s.code + " high-yield revision cues.",
-                manglish: "Ee page " + s.name + " (" + s.code + ") vendi separate aayi set cheythittund. Syllabus thannal udane notes add cheyyam!"
-              }
-            ],
-            quiz: null
-          }
-        ];
       }
-    });
+    ];
 
     var state = {
       currentSubjectCode: null,
@@ -1543,9 +1587,10 @@
 
     function buildSubjectCard(s) {
       return '<button type="button" class="subject-card" data-code="' + s.code + '">' +
-        '<span class="subject-code">' + s.code + '</span>' +
+        '<span class="subject-code">' + s.code + ' · ' + s.short + '</span>' +
         '<span class="subject-name">' + s.name + '</span>' +
         '<span class="subject-desc">' + s.desc + '</span>' +
+        '<span class="subject-staff">Faculty: ' + s.staff + '</span>' +
         '<div class="subject-card-foot">' +
           '<span>' + s.credits + ' credits · ' + s.marks + '</span>' +
           '<span class="open-arrow">Open page →</span>' +
@@ -1556,9 +1601,8 @@
     function renderHomePage() {
       var q = state.search.trim().toLowerCase();
       var groups = [
-        { key: "core", title: "Core subjects" },
-        { key: "lab", title: "Common & practical labs" },
-        { key: "elective", title: "Program Elective I options" }
+        { key: "theory", title: "Theory subjects" },
+        { key: "lab", title: "Practical labs" }
       ];
 
       var html = "";
@@ -1566,7 +1610,12 @@
         var items = subjectsData.filter(function (s) {
           if (s.group !== g.key) return false;
           if (!q) return true;
-          return s.name.toLowerCase().indexOf(q) !== -1 || s.code.toLowerCase().indexOf(q) !== -1;
+          return (
+            s.name.toLowerCase().indexOf(q) !== -1 ||
+            s.code.toLowerCase().indexOf(q) !== -1 ||
+            s.short.toLowerCase().indexOf(q) !== -1 ||
+            s.staff.toLowerCase().indexOf(q) !== -1
+          );
         });
         if (items.length) {
           html += '<h2 class="group-heading">' + g.title + '</h2>';
@@ -1581,8 +1630,7 @@
       var container = document.getElementById("directorySections");
       container.innerHTML = html;
 
-      var cards = container.querySelectorAll(".subject-card");
-      cards.forEach(function (card) {
+      container.querySelectorAll(".subject-card").forEach(function (card) {
         card.addEventListener("click", function () {
           window.location.hash = "#/subject/" + card.getAttribute("data-code");
         });
@@ -1651,9 +1699,10 @@
       var hasMod = subj.modules.some(function (m) { return m.id === state.moduleId; });
       if (!hasMod) state.moduleId = subj.modules[0].id;
 
-      document.getElementById("subPageCode").textContent = subj.code;
+      document.getElementById("subPageCode").textContent = subj.code + " · " + subj.short;
       document.getElementById("subPageTitle").textContent = subj.name;
       document.getElementById("subPageDesc").textContent = subj.desc;
+      document.getElementById("subPageStaff").textContent = "Faculty: " + subj.staff;
       document.getElementById("subPageCredits").textContent = subj.credits;
       document.getElementById("subPageMarks").textContent = subj.marks;
       document.getElementById("subPageFormat").textContent = subj.format;
@@ -1754,8 +1803,8 @@
       var next = subjectsData[(idx + 1) % subjectsData.length];
       var prevBtn = document.getElementById("prevSubjectBtn");
       var nextBtn = document.getElementById("nextSubjectBtn");
-      prevBtn.textContent = "← " + prev.code;
-      nextBtn.textContent = next.code + " →";
+      prevBtn.textContent = "← " + prev.short;
+      nextBtn.textContent = next.short + " →";
       prevBtn.onclick = function () { window.location.hash = "#/subject/" + prev.code; };
       nextBtn.onclick = function () { window.location.hash = "#/subject/" + next.code; };
     }
@@ -1781,7 +1830,7 @@
 
     window.addEventListener("hashchange", handleRoute);
 
-    // Search filter on home page
+    // Search filter
     document.getElementById("subjectSearch").addEventListener("input", function (e) {
       state.search = e.target.value;
       renderHomePage();
@@ -1790,10 +1839,10 @@
     // Populate modal dropdown
     var fbSelect = document.getElementById("fbSubject");
     fbSelect.innerHTML = subjectsData.map(function (s) {
-      return '<option value="' + s.code + '">' + s.code + ' · ' + s.name + '</option>';
+      return '<option value="' + s.code + '">' + s.code + ' · ' + s.short + ' (' + s.name + ')</option>';
     }).join("");
 
-    // Nav buttons
+    // Navigation buttons
     document.getElementById("homeBrandBtn").addEventListener("click", function () {
       window.location.hash = "#/";
     });
@@ -1814,7 +1863,7 @@
       if (state.currentSubjectCode) renderSubjectPage(state.currentSubjectCode);
     });
 
-    // Modal open/close (plus Escape key support for desktop)
+    // Modal open/close
     var modal = document.getElementById("feedbackModal");
     function closeModal() { modal.classList.remove("open"); }
     document.getElementById("openFeedbackBtn").addEventListener("click", function () {
